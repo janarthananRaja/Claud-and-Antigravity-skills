@@ -7,7 +7,10 @@
     "model": "gemini-pro",
     "environment": "CSK_ACADEMY_ANGULAR / superkingsacademy-app",
     "recordedAt": "2026-11-30T13:00:00Z",
-    "measurementSource": "platform-telemetry"
+    "measurementSource": "transcript-derived-estimate",
+    "acceptedForReleaseGate": false,
+    "provenance": "historical-estimate-unverified",
+    "notes": "Modeled token counts derived from transcript analysis. Not accepted provider telemetry or platform telemetry; cannot be used to close token-efficiency release gate."
   },
   "stages": [
     {

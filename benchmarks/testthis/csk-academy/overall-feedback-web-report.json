@@ -1,9 +1,10 @@
 {
   "suite": "TESTTHIS Overall Feedback Web Component Verification",
+  "evaluationDimension": "Static and Structural Assertions",
   "target": "CSK_ACADEMY_ANGULAR",
   "component": "src/app/pages/overall-feedback/overall-feedback.component",
   "timestamp": "2026-11-30T12:48:00+05:30",
-  "tests": [
+  "assertions": [
     {
       "id": "TT-WEB-01",
       "name": "Static Analysis & Type Integrity",
@@ -59,13 +60,14 @@
       "evidence": "Payload packages summary radar scores into top-level columns and serializes full 21 questions + fitness data into feedbackData JSON string."
     },
     {
-      "id": "TT-WEB-010",
+      "id": "TT-WEB-10",
       "name": "Angular Zone & Asynchronous Change Detection",
       "status": "PASSED",
       "evidence": "Native fetch and asynchronous microtask resolutions are wrapped in NgZone.run() and forced with cdr.detectChanges() to prevent frozen UI."
     }
   ],
   "summary": {
+    "assertionType": "static_and_structural",
     "passed": 10,
     "failed": 0,
     "warnings": 0,

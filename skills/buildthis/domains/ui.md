@@ -25,6 +25,16 @@ A UI implementation is incomplete if it only handles the happy path. Account for
 - Preserve keyboard navigation, contrast, semantic HTML, and `prefers-reduced-motion`.
 - Client-side interaction locks (`pointer-events: none`, `disabled`) are **not** backend authorization.
 
-## 4. UI Verification
+## 4. UI Verification & Platform Delivery Contract
 - Run frontend typecheck/build (`tsc --noEmit` or framework build).
 - Separate **static/template checks** from **live browser/device verification**.
+- **Desktop / Packaged Apps:** Distinguish and report separately:
+  1. Application compiled
+  2. Executable generated
+  3. Executable launched
+  4. Main window verified
+  5. Native integrations verified
+  6. Installer generated
+  7. Installer executed
+  8. Uninstaller verified
+  *(Mark inapplicable steps `Not applicable`, never silently skip applicable ones.)*

@@ -19,7 +19,8 @@ description: Adaptive software engineering and feature implementation orchestrat
 4. **Ask vs. Infer:** Infer from existing codebase constraints first. Ask only when user intent is ambiguous, or when a decision materially changes architecture, UX, or data.
 5. **Minimal Implementation & Change Safety (B-17):** Preserve uncommitted user changes, never overwrite unrelated files, protect credentials/secrets, and keep changes reversible.
 6. **Consistent Approval Policy:** Pause and ask before destructive DDL (`DROP`, `TRUNCATE`, column removal), live/production data writes, auth/security boundary changes, or paid external services.
-7. **Token Efficient:** Search before reading (`rg`/`Select-String`), read bounded line ranges, maintain a context ledger, and never re-read unchanged files.
+7. **Evidence Driven:** Separate *implemented*, *partially implemented*, and *not verified* states; back every claim with executed commands, exit codes, or direct observations.
+8. **Token Efficient:** Search before reading (`rg`/`Select-String`), read bounded line ranges, maintain a context ledger, and never re-read unchanged files.
 
 **Do:**
 - Inspect existing architecture before implementing and convert requirements into observable acceptance criteria.
@@ -71,7 +72,7 @@ Load **only** the modules triggered by impacted domains.
 
 - **Data Provenance Contract:** Every displayed dataset must explicitly classify its source as **Real provider data**, **Local telemetry**, **Imported data**, **Estimated data**, or **Demo data** — consistently across UI, calculations, exports, and reports.
 - **Context Ledger:** Record discovered files, symbols, and conventions once; do not re-discover.
-- **Approval Gates:** Enforce Section 1.6 consistently across all domains.
+- **Approval Gates:** Enforce **Core Principle 6 (Consistent Approval Policy)** consistently across all domains.
 
 ---
 
@@ -83,6 +84,8 @@ Mark each gate `Passed`, `Failed`, `Partial`, `Not verified`, or `Not applicable
 3. **Gate 3 — Static Quality:** Build, compilation, typecheck, lint, and applicable automated tests.
 4. **Gate 4 — Behavioral Verification:** Actual application launch, interactions, persistence, and failure handling.
 5. **Gate 5 — Delivery Verification:** Executable, installer, startup, uninstall, and deployment artifacts where applicable.
+
+**Execution & Failure Rules:** If test infrastructure is missing, a command fails, or an environment blocks execution, mark the gate `Failed` or `Not verified` with the exact command, exit code, and reason — never mask failures or infer passing status.
 
 ---
 

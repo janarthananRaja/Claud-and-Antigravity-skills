@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "benchmarkId": "TESTTHIS-WEB-APP-OVERALL-FEEDBACK-PARITY",
+    "taskId": "overall-feedback-parity-audit",
+    "agent": "Antigravity",
+    "model": "gemini-pro",
+    "environment": "CSK_ACADEMY_ANGULAR / superkingsacademy-app",
+    "recordedAt": "2026-11-30T13:00:00Z",
+    "measurementSource": "platform-telemetry"
+  },
+  "stages": [
+    {
+      "name": "Phase 1: Feature Discovery & Component Inspection",
+      "pairs": [
+        {
+          "id": "pair-discovery-01",
+          "baseline": {
+            "inputTokens": 136100,
+            "outputTokens": 8400
+          },
+          "optimized": {
+            "inputTokens": 8800,
+            "outputTokens": 1950
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phase 2: Parity Audit & Multi-Role Verification",
+      "pairs": [
+        {
+          "id": "pair-verification-01",
+          "baseline": {
+            "inputTokens": 68400,
+            "outputTokens": 14200
+          },
+          "optimized": {
+            "inputTokens": 6200,
+            "outputTokens": 3100
+          }
+        }
+      ]
+    }
+  ]
+}

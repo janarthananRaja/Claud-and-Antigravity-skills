@@ -68,7 +68,7 @@ Construct a clear mental or documented dependency map so tests cover the full co
 
 ---
 
-## 3. The 9 Testing Domains
+## 3. The 10 Testing Domains
 
 Select and execute checks across the relevant domains:
 
@@ -81,6 +81,7 @@ Select and execute checks across the relevant domains:
 7. **Regression Testing:** Existing functionality after code changes; connected components affected by modifications; API contract compatibility; shared services and global state; previously fixed defects.
 8. **Accessibility & Compatibility:** Keyboard navigation and focus management; screen-reader labels and semantic HTML; contrast and touch target sizes; browser and device compatibility; localization and date/number formatting.
 9. **Comparative Testing:** Equivalent features across multiple projects; UI and interaction differences; API payload and business-rule differences; missing workflows and validations; regression and behavioral differences.
+10. **Role Permissions & Read-Only Verification:** Multi-role test matrix (Editor vs. Reviewer/Viewer roles); container-level interaction lock verification (`pointer-events: none` or disabled inputs across all field types); action button role transitions (Edit vs View, Submit vs Done Viewing); mutation guard enforcement (`if (!canEdit) return`); view-only alert banners and role indicators.
 
 ---
 
@@ -95,6 +96,10 @@ When comparing equivalent features across projects (e.g., Angular Web vs. Ionic 
    - **Missing:** Omitted workflow, field, validation, or state.
    - **Unexpected:** Hallucinated metric, unsupported behavior, or contract drift.
 5. Run runtime verification on both to confirm behavioral parity.
+6. **Role Permissions & Read-Only State Parity Matrix:**
+   When the reference feature implements role permissions (e.g. Coach edit vs. Head Coach view):
+   - Test target with both **Editor Role** (verify active controls, editable fields, submit flow) and **Viewer/Reviewer Role** (verify inert controls, read-only banner, button transition to "Done Viewing", and execution guard blocking submission).
+   - Assert zero privilege leaks or interactive controls left uninhibited for view-only roles.
 
 *Different implementations are not automatically defects; distinguish intentional platform differences from missing functionality.*
 

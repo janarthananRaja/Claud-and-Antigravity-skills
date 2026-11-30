@@ -211,6 +211,14 @@ Before writing destination code and before declaring completion, execute an expl
 9. **Page-level structure & headers:** verify that app shell headers, titles, breadcrumbs, and back navigation seamlessly reflect the active feature.
 10. **Routes & role-based navigation:** register new routes across all destination navigation surfaces: route modules, role guards, header title dictionaries, and quick-link hubs for all permitted roles.
 11. **Responsive behavior & platform adaptation:** ensure the destination layout adapts to mobile or desktop screen constraints without dropping core functional workflows or form controls. Verify each audited item against the destination implementation before claiming task completion.
+12. **Role permissions & read-only state parity (The Anti-Privilege-Leak & Lock Proof):**
+    When a source view differentiates editor roles (e.g. Coach) from reviewer/read-only roles (e.g. Head Coach, Admin, Viewer):
+    - **Container-level interaction locks:** verify the destination view applies container-level interaction locks (e.g. `[class.readonly-form-mode]`, `pointer-events: none`, or fieldset disabling) so non-editors cannot touch, select, or mutate inputs, chips, or option cards.
+    - **Action button transitions:** verify action buttons transform according to role permissions (e.g. "Edit Assessment" vs "View Assessment"; Step 9 "Submit Assessment" vs "Done Viewing" / Back).
+    - **Mutation guard parity:** verify destination mutation methods (`executeSubmit`, `save`, `update`, `delete`) replicate source security/role guards (`if (!canEdit) return;`).
+    - **Visual read-only context:** verify the destination displays the source's read-only alert banner and role indicator when in view-only mode.
+13. **Navigation exit & view dismissal parity:**
+    Ensure nested flows, wizards, or assessment views provide an unambiguous back/exit control (e.g. "Back to Roster" / `closeAssessment()`) matching the source navigation architecture so users are never trapped in a multi-step view.
 
 ### Defect handling
 Never silently reproduce a suspected defect, and never silently correct it. Describe observed behavior and the likely issue. If it changes business outcomes, ask whether to preserve exact behavior or apply a correction. Record approved deviations and list unapproved improvements separately.
@@ -242,12 +250,13 @@ Make the smallest necessary set of changes. Avoid unrelated refactoring, duplica
 
 Derive destination tests directly from the agreed behavior inventory. Inspect existing source tests and record pre-existing failures separately.
 
-### The 4-Layer Release Gate (Audits as Release Gates, Not Build Claims)
-A passing build or compilation check cannot override a failed completeness audit. Never conflate compilation with functional equivalence. The migration must pass four independent gates before release:
+### The 5-Layer Release Gate (Audits as Release Gates, Not Build Claims)
+A passing build or compilation check cannot override a failed completeness audit. Never conflate compilation with functional equivalence. The migration must pass five independent gates before release:
 1. **Build Gate:** Does the destination application compile cleanly without syntax, type, or linting errors? (e.g. `tsc --noEmit`, framework build).
 2. **Completeness Audit Gate:** Are all required source fields, data bindings, and views represented? ($\text{SourceBindings} \subseteq \text{MappedDestinationBindings}$, zero unmapped source fields).
 3. **Behavior & Interaction Audit Gate:** Do destination controls have matching input types, rating scales, event triggers, validation, and submission behavior?
-4. **Traceability Audit Gate:** Is every destination field supported by source evidence or explicitly approved additions? ($\text{DestinationBindings} \subseteq \text{SourceTraceable} \cup \text{ApprovedAdditions}$, zero hallucinated metrics).
+4. **Role & Permission Security Gate:** Are view-only roles strictly locked with inert controls (`pointer-events: none` or disabled), mutation guards verified in code (`if (!canEdit) return`), and action buttons properly transitioned (Edit vs View, Submit vs Done Viewing)?
+5. **Traceability Audit Gate:** Is every destination field supported by source evidence or explicitly approved additions? ($\text{DestinationBindings} \subseteq \text{SourceTraceable} \cup \text{ApprovedAdditions}$, zero hallucinated metrics).
 
 **Rules for verification integrity:**
 - **Inspect project scripts:** do not prescribe outdated or hardcoded build commands. Inspect the destination project's configuration, package manifests, and scripts to select the appropriate build and test commands.

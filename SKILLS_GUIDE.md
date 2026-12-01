@@ -11,6 +11,7 @@ A skill may be a single-file skill or a modular package.
 ```text
 repository/
 ├── README.md                 # Public overview and skill catalogue
+├── AGENTS.md                 # Repository instructions for compatible agents
 ├── SKILLS_GUIDE.md           # This repository-wide loading and authoring contract
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT_ROADMAP.md

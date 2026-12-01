@@ -68,6 +68,7 @@ For each skill:
 ```text
 .
 ├── README.md
+├── AGENTS.md
 ├── SKILLS_GUIDE.md
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT_ROADMAP.md

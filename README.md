@@ -1,8 +1,6 @@
 # Claude & Antigravity Skills
 
-An open collection of reusable, engineering-focused skills for **Claude Code**, **Google Antigravity**, and compatible AI coding agents.
-
-This project helps agents solve real software-development problems with less duplicated work, better context use, safer code changes, and evidence-based verification.
+A modular collection of reusable AI-agent skills for **Claude Code**, **Google Antigravity**, and compatible coding agents. Skills cover software implementation, cross-project migration, independent QA, and visual asset creation, with focused workflows and evidence-based quality checks.
 
 > **One skill at a time. Real problems. Measurable quality. Less wasted context, not less engineering.**
 
@@ -14,7 +12,6 @@ AI-assisted development can accelerate delivery, but poorly guided agents can:
 - Consume excessive context on broad scans and verbose summaries.
 - Accidentally change business rules during migrations or refactors.
 - Copy components without understanding dependencies.
-- Leak source styling into destination applications.
 - Add duplicate packages or utilities.
 - Claim success without meaningful verification.
 
@@ -24,9 +21,9 @@ This repository develops focused skills to reduce these failure modes. Token eff
 
 A skill is a reusable package of instructions and optional references, templates, examples, or scripts that guides an agent through a specific category of work.
 
-A well-designed skill defines its trigger, scope, discovery strategy, decision rules, clarification behavior, execution workflow, verification criteria, and completion report.
+A skill may be a single `SKILL.md` or a modular directory. For modular skills, the master `SKILL.md` is the orchestrator and must route the agent to every applicable supporting file. **Install and load the complete skill directory, not just its master file.**
 
-Skills guide agent behavior; they do not replace tools, permissions, tests, or developer review.
+See [SKILLS_GUIDE.md](SKILLS_GUIDE.md) for the mandatory discovery, file-loading, packaging, and authoring contract.
 
 ## Principles
 
@@ -43,7 +40,11 @@ Skills guide agent behavior; they do not replace tools, permissions, tests, or d
 
 | Skill | Purpose | Status |
 |---|---|---|
-| [copythis](skills/copythis/SKILL.md) | Cross-project component and feature migration with behavioral preservation and destination design isolation | Draft / first skill |
+| [BUILDTHIS](skills/buildthis/SKILL.md) | Adaptive software implementation and feature engineering across UI, backend, database, and architecture domains | Draft / validation |
+| [COPYTHIS](skills/copythis/SKILL.md) | Cross-project component and feature migration with behavioral preservation and destination design isolation | Draft |
+| [TESTTHIS](skills/testthis/SKILL.md) | Independent software QA and verification with executable evidence and structured reporting | Draft |
+
+Only skills present in the repository's current default branch are listed here. Add a skill to this catalogue when its complete directory is published. Keep its status evidence-based.
 
 Status lifecycle: **Planned → Draft → Testing → Stable**. A skill is not stable until it passes its documented scenarios in realistic projects.
 
@@ -52,7 +53,7 @@ Status lifecycle: **Planned → Draft → Testing → Stable**. A skill is not s
 We aim to develop one focused skill per day, but quality gates take priority over the calendar.
 
 For each skill:
-1. Identify a recurring developer problem.
+1. Identify a recurring problem.
 2. Define scope, triggers, non-goals, and success criteria.
 3. Research relevant agent/platform capabilities.
 4. Write concise core instructions and load-on-demand references.
@@ -67,53 +68,57 @@ For each skill:
 ```text
 .
 ├── README.md
+├── AGENTS.md
+├── SKILLS_GUIDE.md
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT_ROADMAP.md
 ├── LICENSE
 └── skills/
-    └── copythis/
-        ├── SKILL.md
-        ├── references/
-        ├── templates/
-        └── tests/
+    ├── buildthis/
+    │   ├── SKILL.md
+    │   ├── domains/
+    │   └── visualization/
+    ├── copythis/
+    │   └── SKILL.md
+    └── testthis/
+        └── SKILL.md
 ```
 
-Supporting files are loaded only when relevant. Avoid creating empty folders or splitting material without a clear benefit.
+Individual skills may contain additional `references/`, `templates/`, `examples/`, `scripts/`, or `tests/` directories. Their own master files define exact routing.
 
 ## Install a skill
 
 ### Claude Code
 
-Copy the skill directory into your project:
+Copy the complete skill directory into the supported skills location, preserving its internal structure. For project-level installation, the common layout is:
 
 ```text
-.claude/skills/<skill-name>/SKILL.md
+.claude/skills/<skill-name>/
 ```
-
-Or install it in the user-level skills directory supported by your Claude Code version for use across projects.
 
 ### Google Antigravity
 
-Copy the skill directory into the workspace:
+Copy the complete skill directory into the supported skills location, preserving its internal structure. For workspace-level installation, the common layout is:
 
 ```text
-.agents/skills/<skill-name>/SKILL.md
+.agents/skills/<skill-name>/
 ```
 
 Antigravity also supports user-level skills in its configured global skills location. Check current official documentation for the exact path and supported metadata for your installed version.
 
 ### General use
 
-1. Copy the complete skill folder, including any referenced files.
+1. Copy the entire skill folder, including every referenced file.
 2. Place it in the supported skill directory for your agent.
 3. Start a task matching the skill's description.
-4. Review the agent's plan, code changes, tests, and limitations.
+4. The agent must read the master `SKILL.md`, then load all applicable routed modules and nested references.
+5. Review the agent's plan, changes, tests, and limitations.
 
 Platform support and discovery behavior can differ. We do not promise identical behavior across every agent or version.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a skill or change. Contributions should solve a real problem, avoid duplication, and include realistic validation scenarios.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SKILLS_GUIDE.md](SKILLS_GUIDE.md) before proposing a skill or change. Contributions should solve a real problem, avoid duplication, and include realistic validation scenarios.
 
 ## Roadmap
 

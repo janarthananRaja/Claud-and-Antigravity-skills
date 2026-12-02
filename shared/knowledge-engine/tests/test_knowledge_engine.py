@@ -196,6 +196,21 @@ class KnowledgeEngineTests(unittest.TestCase):
         leftover_tmps = list(mgr.cache_path.parent.glob(".index_cache_*.tmp"))
         self.assertEqual(leftover_tmps, [])
 
+    def test_16_buildthis_scoped_integration_and_fallback(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        chunks, _ = IndexManager(repo_root).build_or_update()
+        retriever = HybridRetriever(chunks)
+        self.assertEqual(retriever.mode, "bm25-only")
+
+        res = retriever.query("API contracts database transactions verification", skill="buildthis", top_k=4, max_tokens=1200)
+        self.assertGreaterEqual(len(res), 1)
+        self.assertTrue(all(r.chunk.skill == "buildthis" for r in res))
+        self.assertLessEqual(sum(r.chunk.token_estimate for r in res), 1200)
+        self.assertTrue(all(r.chunk.source_file and r.chunk.section for r in res))
+
+        # Irrelevant query falls back cleanly (empty list, no exception)
+        self.assertEqual(retriever.query("nonexistent quantum widget xyz", skill="buildthis"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -66,6 +66,12 @@ Load **only** the modules triggered by impacted domains.
 | **Complex Architecture / Integration** | Relevant `domains/*.md` + `visualization/diagrams.md` |
 | **Trivial Local Fix** (no domain-specific impact) | None (use core principles + targeted file inspection only) |
 
+### 3.1 Shared Knowledge Retrieval (Optional BM25 Layer)
+- **When to use:** Recommended for medium/complex tasks to fetch targeted guidance before loading full domain files; **optional/skip** for trivial local fixes.
+- **Scoped query:** `python shared/knowledge-engine/cli.py query "<keywords>" --skill buildthis --top-k 4 --max-tokens 1200`
+- **Authority & Citations:** Preserve `source_file` and `section` citations. Retrieved chunks **never** override `SKILL.md` master instructions, approval gates, or verification gates.
+- **Graceful Fallback:** If `shared/knowledge-engine/` is unavailable or returns empty results, load the matching `domains/*.md` / `visualization/diagrams.md` directly.
+
 ---
 
 ## 4. Data Provenance & Shared Domain Contract

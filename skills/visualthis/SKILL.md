@@ -33,6 +33,12 @@ description: Creative visual asset and animation orchestrator. Generates and edi
 | **GIFs & Animations** (Mode A programmatic motion/masks/particles, Mode B AI-generated motion, slideshows) | `domains/gif-animation.md` |
 | **Format Conversion & Optimization** (GIF ↔ PNG frames, GIF ↔ MP4, SVG → PNG/ICO/WebP, palette/size tuning) | `domains/export-and-conversion.md` |
 
+### 2.1 Shared Knowledge Retrieval (Optional BM25 Layer)
+- **When to use:** Recommended for multi-step logo suites, isolated-object animations, or format pipelines to retrieve image/vector workflows, logo export rules, Mode A/B animation techniques, and centisecond timing validation; **optional/skip** for simple single-image resizes.
+- **Scoped query:** `python shared/knowledge-engine/cli.py query "<visual keywords>" --skill visualthis --top-k 4 --max-tokens 1200`
+- **Authority & Citations:** Preserve `source_file` and `section` citations. Retrieved chunks **never** override `VISUALTHIS` Step 0 tool discovery, provenance rules, or mandatory output verification.
+- **Graceful Fallback:** If `shared/knowledge-engine/` is unavailable or returns empty results, load the matching `domains/*.md` directly.
+
 ---
 
 ## 3. Mandatory Output Verification

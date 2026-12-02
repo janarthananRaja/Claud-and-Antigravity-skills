@@ -241,6 +241,28 @@ class KnowledgeEngineTests(unittest.TestCase):
         self.assertLessEqual(sum(r.chunk.token_estimate for r in res), 1200)
         self.assertTrue(all(r.chunk.source_file and r.chunk.section for r in res))
 
+    def test_19_ui_design_scoped_retrieval(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        chunks, _ = IndexManager(repo_root).build_or_update()
+        retriever = HybridRetriever(chunks)
+
+        res = retriever.query("visual hierarchy responsive accessibility critique 3D", skill="ui-design", top_k=4, max_tokens=1200)
+        self.assertGreaterEqual(len(res), 1)
+        self.assertTrue(all(r.chunk.skill == "ui-design" for r in res))
+        self.assertLessEqual(sum(r.chunk.token_estimate for r in res), 1200)
+        self.assertTrue(all(r.chunk.source_file and r.chunk.section for r in res))
+
+    def test_20_visualthis_scoped_retrieval(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        chunks, _ = IndexManager(repo_root).build_or_update()
+        retriever = HybridRetriever(chunks)
+
+        res = retriever.query("logo vector SVG animation alpha masks centisecond", skill="visualthis", top_k=4, max_tokens=1200)
+        self.assertGreaterEqual(len(res), 1)
+        self.assertTrue(all(r.chunk.skill == "visualthis" for r in res))
+        self.assertLessEqual(sum(r.chunk.token_estimate for r in res), 1200)
+        self.assertTrue(all(r.chunk.source_file and r.chunk.section for r in res))
+
 
 if __name__ == "__main__":
     unittest.main()

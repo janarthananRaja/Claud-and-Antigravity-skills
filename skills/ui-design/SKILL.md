@@ -36,6 +36,12 @@ description: Product UI Architect, Experience Designer, and Visual Prototyper. O
 | **Standard** | New feature or application module | `engines/product-intelligence.md`, `visual-design-intelligence.md`, `visual-prototyping.md`, `design-critique.md`, `workflows/mapping-and-handoff.md` |
 | **Deep Design** | New product or complete redesign | All 5 `engines/*.md` + `domains/visual-styles.md` + `workflows/mapping-and-handoff.md` |
 
+### 2.1 Shared Knowledge Retrieval (Optional BM25 Layer)
+- **When to use:** Recommended for `Standard`, `Deep Design`, or `UI Audit & Fixes` tasks to retrieve design systems, visual hierarchy, responsive/a11y rules, 3D prototyping, and audit techniques; **optional/skip** for `Quick` single-component tweaks.
+- **Scoped query:** `python shared/knowledge-engine/cli.py query "<design keywords>" --skill ui-design --top-k 4 --max-tokens 1200`
+- **Authority & Citations:** Preserve `source_file` and `section` citations. Retrieved chunks **never** override `UI-DESIGN` operating principles, honest verification rules, or handoff approval gates.
+- **Graceful Fallback:** If `shared/knowledge-engine/` is unavailable or returns empty results, load the matching `engines/*.md`, `domains/*.md`, and `workflows/*.md` directly.
+
 ---
 
 ## 3. Handoff to BUILDTHIS

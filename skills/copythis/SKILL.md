@@ -29,6 +29,12 @@ Choose migration mode:
 
 Explicit instructions override defaults unless unsafe or infeasible. "Copy this component" means FUNCTIONAL_ONLY unless context clearly says otherwise.
 
+### 1.1 Shared Knowledge Retrieval (Optional BM25 Layer)
+- **When to use:** Recommended for multi-file or cross-framework migrations to retrieve migration-specific rules (source/destination discovery, dependency mapping, behavior preservation, compatibility risks, and verification); **optional/skip** for small single-component copies.
+- **Scoped query:** `python shared/knowledge-engine/cli.py query "<migration keywords>" --skill copythis --top-k 4 --max-tokens 1200`
+- **Authority & Citations:** Preserve `source_file` and `section` citations. Retrieved chunks **never** override `COPYTHIS` master instructions, mandatory modules, or approval gates.
+- **Graceful Fallback:** If `shared/knowledge-engine/` is unavailable or returns empty results, follow `COPYTHIS` sections and mandatory modules directly.
+
 ---
 
 ## 2. Resolve source and destination
@@ -172,7 +178,7 @@ Do not remove or simplify behavior because it is inconvenient to port. Never rep
 3. **Behavioral Parity:** Everything migrated behaves and functions as intended, including control types, rating scales, event triggers, validation, and submission payloads.
 
 ### Mandatory Feature Completeness & Interaction Parity Audit
-Before writing destination code and before declaring completion, execute an explicit 11-point audit to eliminate feature drift and hallucinations:
+Before writing destination code and before declaring completion, execute an explicit 13-point audit to eliminate feature drift and hallucinations:
 1. **Complete feature discovery:** inspect parent containers, nested/child views, dialogs/modals, secondary tab states, auxiliary panels, and related launcher links.
 2. **Interactive control inventory:** identify every clickable element (summary/KPI cards, filter pills, quick buttons, action dropdowns); never leave interactive controls inert or replace them with disconnected substitute components.
 3. **Structural Binding Inventory & Mapping Relation (The Anti-Omission & Anti-Hallucination Proof):**
@@ -261,7 +267,7 @@ A passing build or compilation check cannot override a failed completeness audit
 **Rules for verification integrity:**
 - **Inspect project scripts:** do not prescribe outdated or hardcoded build commands. Inspect the destination project's configuration, package manifests, and scripts to select the appropriate build and test commands.
 - **A partial check never substitutes for a complete check.** (e.g. A TypeScript compilation check `tsc --noEmit` is NOT equivalent to a framework production build or full test suite).
-- Track each verification command and result independently across all four release gates.
+- Track each verification command and result independently across all five release gates.
 - Investigate failed builds and test failures before declaring completion.
 - Never overwrite a failed verification status with an unrelated successful check.
 - Never claim 100% functional parity without evidence for every applicable requirement.
@@ -289,7 +295,7 @@ Provide an evidence-based report separating:
    | `battingSkill` | `battingSkill` | L1–L4 / NS segmented control | Click update, progress re-eval | Verified |
    | `playerExperience` | `playerExperience` | Number input | Validation & bounds | Verified |
    The migration cannot be declared complete while applicable rows are missing, partially mapped, unverified, or hallucinated.
-4. **Verified behavior:** behaviors confirmed by executed tests/checks across all 4 release gates.
+4. **Verified behavior:** behaviors confirmed by executed tests/checks across all 5 release gates.
 5. **Partially verified behavior:** behaviors with partial evidence and documented gaps.
 6. **Unverified behavior:** untested areas or unverified edge cases.
 7. **Pre-existing issues:** bugs/test failures present in source/destination before migration.

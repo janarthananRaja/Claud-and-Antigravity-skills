@@ -211,6 +211,24 @@ class KnowledgeEngineTests(unittest.TestCase):
         # Irrelevant query falls back cleanly (empty list, no exception)
         self.assertEqual(retriever.query("nonexistent quantum widget xyz", skill="buildthis"), [])
 
+    def test_17_copythis_scoped_isolation_from_buildthis(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        chunks, _ = IndexManager(repo_root).build_or_update()
+        retriever = HybridRetriever(chunks)
+
+        res = retriever.query("migration source destination behavior preservation verification", skill="copythis", top_k=4, max_tokens=1200)
+        self.assertGreaterEqual(len(res), 1)
+        self.assertTrue(all(r.chunk.skill == "copythis" for r in res))
+        self.assertFalse(any("buildthis" in r.chunk.source_file for r in res))
+        self.assertLessEqual(sum(r.chunk.token_estimate for r in res), 1200)
+        self.assertTrue(all(r.chunk.source_file and r.chunk.section for r in res))
+
+        # Query with mixed copythis + buildthis terms scoped to copythis must return >=1 copythis result and 0 buildthis chunks
+        cross = retriever.query("migration Five Verification Gates Data Provenance", skill="copythis", top_k=4)
+        self.assertGreaterEqual(len(cross), 1)
+        self.assertTrue(all(r.chunk.skill == "copythis" for r in cross))
+        self.assertFalse(any("buildthis" in r.chunk.source_file for r in cross))
+
 
 if __name__ == "__main__":
     unittest.main()

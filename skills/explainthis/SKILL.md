@@ -13,10 +13,13 @@ description: Universal explanation and project-intelligence orchestrator. Explai
 ## 1. Intent, Context & Complexity Routing
 1. **Intent Classifier:** Classify into `GENERAL_CONCEPT`, `TECHNICAL_CONCEPT`, `CODE_EXPLANATION`, `PROJECT_EXPLANATION`, `WORKFLOW_EXPLANATION`, `COMPARISON`, `TROUBLESHOOTING`, or `LEARNING_REQUEST` (multi-intent supported).
 2. **Context Router:**
-   - `GENERAL`: Answer from knowledge; **never** scan the repository for general questions.
-   - `PROJECT`: Inspect only relevant files, symbols, endpoints, and schemas.
-   - `MIXED`: Combine general knowledge with verified project evidence.
-   - `EXTERNAL`: Use external research when current or authoritative information is necessary and permitted. Never use external sources as a substitute for inspecting private project files.
+
+   | Context | Behavior | Project Module |
+   | :--- | :--- | :--- |
+   | `GENERAL` | Answer from knowledge; **never** inspect workspace | Not loaded |
+   | `PROJECT` | Inspect only relevant files, symbols, endpoints, and schemas | Load `engines/project-intelligence.md` |
+   | `MIXED` | Combine general knowledge with verified project evidence | Load only for project-specific portion |
+   | `EXTERNAL` | Research current/authoritative sources when needed; never substitute for private project files | Not loaded unless project evidence is also needed |
 3. **Adaptive Depth:** `SIMPLE` (direct, concise), `MODERATE` (structured + example), `COMPLEX` (step-by-step), `SYSTEM_LEVEL` (component interactions + data flow). Explicit user depth instructions always override defaults.
 
 ---
